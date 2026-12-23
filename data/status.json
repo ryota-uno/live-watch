@@ -5,6 +5,109 @@
   "stale_days": 4,
   "runs": [
     {
+      "at": "2026-12-24 07:11",
+      "scope": "DJ",
+      "found": 0,
+      "new": [],
+      "sources": [
+        {
+          "name": "RA（Resident Advisor）",
+          "result": "na",
+          "memo": "開かない（robots.txt拒否）。検索結果の文だけ参照"
+        },
+        {
+          "name": "Bandsintown",
+          "result": "na",
+          "memo": "開かない。検索結果の文だけ参照"
+        },
+        {
+          "name": "Songkick",
+          "result": "na",
+          "memo": "開かない。検索結果の文だけ参照"
+        },
+        {
+          "name": "ZAIKO・iFlyer・ローチケ",
+          "result": "na",
+          "memo": "開こうとしていない"
+        },
+        {
+          "name": "PR TIMES",
+          "result": "ok",
+          "memo": "「来日」一覧の1ページ目。対象なし"
+        },
+        {
+          "name": "EDM MAXX",
+          "result": "ok",
+          "memo": "feed と ?s=来日 の先頭部分（各10万文字まで）。対象なし"
+        },
+        {
+          "name": "クリエイティブマン",
+          "result": "ok",
+          "memo": "対象なし（SUMMER SONIC 2027は8/21-22、出演者未発表）"
+        },
+        {
+          "name": "スマッシュ",
+          "result": "ng",
+          "memo": "smash-jpn.jp がネットワーク許可外で名前解決できず"
+        },
+        {
+          "name": "UDO",
+          "result": "ok",
+          "memo": "1ページ目のみ。対象なし"
+        },
+        {
+          "name": "Live Nation",
+          "result": "ok",
+          "memo": "掲載は2026年上半期までで古い。対象なし"
+        },
+        {
+          "name": "ZEROTOKYO",
+          "result": "ok",
+          "memo": "12月分のみ表示（ジャンルのみで出演者名なし）。対象なし"
+        },
+        {
+          "name": "WOMB",
+          "result": "ng",
+          "memo": "Loading表示のみで中身が読めなかった"
+        },
+        {
+          "name": "CIRCUS Tokyo",
+          "result": "ok",
+          "memo": "2027年2月中旬まで。出演者名なしのため題名のみ確認。対象なし"
+        },
+        {
+          "name": "Spotify O-EAST",
+          "result": "ok",
+          "memo": "12月分のみ確認。対象なし（Steve Aokiの2/22は既知）"
+        },
+        {
+          "name": "イープラス",
+          "result": "ok",
+          "memo": "検索で出た公演ページのみ開いた。対象なし"
+        },
+        {
+          "name": "ぴあ",
+          "result": "na",
+          "memo": "公演ごとのページを開く必要がなかった"
+        },
+        {
+          "name": "フェス",
+          "result": "ok",
+          "memo": "ULTRA JAPAN 2027(9/18-19)・EDC Japan・SUMMER SONIC 2027(8/21-22)は出演者未発表。Snow Machine 2027は検索結果のみで対象なし。GMO SONIC・World DJ Festival Japan・COUNTDOWN JAPAN(DJ対象外)は公式ページ未取得"
+        },
+        {
+          "name": "ネット検索",
+          "result": "ok",
+          "memo": "DJ59組を1組ずつ5回以上検索（別名のカタカナ・GTAのGood Times Ahead等も追加）。同名別件が多いREAPER・Wiwek・Zatox・Will Sparks・Feed Meは確認が薄い"
+        },
+        {
+          "name": "X・Instagram",
+          "result": "na",
+          "memo": "読めないため見ていない"
+        }
+      ]
+    },
+    {
       "at": "2026-12-23 13:07 Wed",
       "scope": "全員",
       "found": 2,
