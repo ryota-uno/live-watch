@@ -2,6 +2,19 @@
   "_説明": "見つけた来日・ライブ情報（正本）。新しい順。id は重ならない文字列（例 2026-12-23-skrillex-tokyo）。日付・会場・チケットは出どころに書いてあることだけを書き、source_url を必ず入れる。",
   "shows": [
     {
+      "id": "2026-12-23-steve-aoki-tokyo-osaka",
+      "artist": "Steve Aoki",
+      "kind": "来日決定",
+      "title": "Dim Mak Tokyo 始動 Steve Aoki 東京・大阪公演",
+      "dates": "2027年2月22日（月）東京／2月23日（火・祝）大阪",
+      "place": "Spotify O-EAST（東京）／PICCADILLY PREMIUM（大阪）",
+      "sale": "2026年12月4日から CLUB PORT で先行予約（一般発売は記載なし）",
+      "found": "2026-12-23",
+      "source_name": "PR TIMES",
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000001.000194546.html",
+      "verified": true
+    },
+    {
       "id": "2026-12-23-maroon-5-tokyo",
       "artist": "Maroon 5",
       "kind": "来日決定",
