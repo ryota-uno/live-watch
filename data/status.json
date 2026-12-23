@@ -5,6 +5,87 @@
   "stale_days": 4,
   "runs": [
     {
+      "at": "2026-12-23 13:07 Wed",
+      "scope": "全員",
+      "found": 2,
+      "new": [
+        "2026-12-23-fear-and-loathing-in-las-vegas-osaka",
+        "2026-12-23-fear-and-loathing-in-las-vegas-kobe"
+      ],
+      "sources": [
+        {
+          "name": "RA（Resident Advisor）",
+          "result": "ng",
+          "memo": "403で開けなかった"
+        },
+        {
+          "name": "ZAIKO",
+          "result": "ng",
+          "memo": "403で開けなかった"
+        },
+        {
+          "name": "iFlyer",
+          "result": "ng",
+          "memo": "開けたがイベント内容が読めなかった"
+        },
+        {
+          "name": "Bandsintown",
+          "result": "ng",
+          "memo": "403で開けなかった"
+        },
+        {
+          "name": "Songkick",
+          "result": "ng",
+          "memo": "Tokyo用URLが無関係なページを返し読めなかった"
+        },
+        {
+          "name": "クリエイティブマン",
+          "result": "ok",
+          "memo": "対象アーティストなし"
+        },
+        {
+          "name": "スマッシュ",
+          "result": "ok",
+          "memo": "対象アーティストなし"
+        },
+        {
+          "name": "ぴあ",
+          "result": "ok",
+          "memo": "トップのみ確認。日付詳細なし・対象なし"
+        },
+        {
+          "name": "ローチケ",
+          "result": "ng",
+          "memo": "503で開けなかった"
+        },
+        {
+          "name": "イープラス",
+          "result": "ok",
+          "memo": "Fear, and Loathing in Las Vegas の2件を確認"
+        },
+        {
+          "name": "PR TIMES",
+          "result": "ok",
+          "memo": "1ページ目のみ。対象なし"
+        },
+        {
+          "name": "フェス",
+          "result": "ok",
+          "memo": "GMO SONICは出演者未発表。ULTRA JAPAN・EDC Japan・SUMMER SONIC・FUJI ROCK・COUNTDOWN JAPAN・World DJ Festival Japan・Snow Machine は公式ページ未取得で検索結果のみ（対象の出演確認なし）"
+        },
+        {
+          "name": "ネット検索",
+          "result": "ok",
+          "memo": "73組を1組ずつ4回ずつ検索（GTAは別名も追加。Noisia等で検索が1回失敗し再実行。REAPER・Quintino・Ummet Ozcan・Wiwek・Zatox・Will Sparks・Feed Me は同名別件が多く確認が薄い）"
+        },
+        {
+          "name": "X・Instagram",
+          "result": "na",
+          "memo": "読めないため見ていない"
+        }
+      ]
+    },
+    {
       "at": "2026-12-23 12:55",
       "scope": "全員",
       "found": 2,

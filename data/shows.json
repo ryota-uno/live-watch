@@ -2,6 +2,32 @@
   "_説明": "見つけた来日・ライブ情報（正本）。新しい順。id は重ならない文字列（例 2026-12-23-skrillex-tokyo）。日付・会場・チケットは出どころに書いてあることだけを書き、source_url を必ず入れる。",
   "shows": [
     {
+      "id": "2026-12-23-fear-and-loathing-in-las-vegas-osaka",
+      "artist": "Fear, and Loathing in Las Vegas",
+      "kind": "追加公演",
+      "title": "The Focus「Feeling of Unity」Vol.1",
+      "dates": "2027年1月23日（土）開場17:00／開演18:00",
+      "place": "GORILLA HALL OSAKA（大阪）",
+      "sale": "イープラス 先着（発売日時は記載なし）",
+      "found": "2026-12-23",
+      "source_name": "イープラス",
+      "source_url": "https://eplus.jp/sf/word/0000045057",
+      "verified": true
+    },
+    {
+      "id": "2026-12-23-fear-and-loathing-in-las-vegas-kobe",
+      "artist": "Fear, and Loathing in Las Vegas",
+      "kind": "フェス出演",
+      "title": "MEGA VEGAS 2027（主催フェス）",
+      "dates": "2027年3月20日（土）・3月21日（日・祝）",
+      "place": "神戸ワールド記念ホール（兵庫）",
+      "sale": "OFFICIAL 4次先行（抽選） 2026年12月20日〜2027年1月3日23:59（一般発売は記載なし）",
+      "found": "2026-12-23",
+      "source_name": "イープラス",
+      "source_url": "https://eplus.jp/sf/detail/4203630001",
+      "verified": true
+    },
+    {
       "id": "2026-12-23-steve-aoki-tokyo-osaka",
       "artist": "Steve Aoki",
       "kind": "来日決定",
