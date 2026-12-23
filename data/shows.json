@@ -2,6 +2,19 @@
   "_説明": "見つけた来日・ライブ情報（正本）。新しい順。id は重ならない文字列（例 2026-12-23-skrillex-tokyo）。日付・会場・チケットは出どころに書いてあることだけを書き、source_url を必ず入れる。",
   "shows": [
     {
+      "id": "2026-12-23-maximum-the-hormone-cdj",
+      "artist": "マキシマム ザ ホルモン",
+      "kind": "フェス出演",
+      "title": "COUNTDOWN JAPAN 26/27",
+      "dates": "2026年12月29日（火）",
+      "place": "幕張メッセ 国際展示場（千葉）",
+      "sale": "予定枚数終了",
+      "found": "2026-12-23",
+      "source_name": "ぴあ",
+      "source_url": "https://lp.p.pia.jp/event/music/515483/index.html",
+      "verified": true
+    },
+    {
       "id": "2026-12-23-fear-and-loathing-in-las-vegas-osaka",
       "artist": "Fear, and Loathing in Las Vegas",
       "kind": "追加公演",
@@ -56,7 +69,7 @@
     {
       "id": "2026-12-23-maximum-the-hormone-tottori",
       "artist": "マキシマム ザ ホルモン",
-      "kind": "追加公演",
+      "kind": "ゲスト出演",
       "title": "MAN WITH A MISSION LIVE TOUR \"The Circus\"（ゲスト出演・SiMと2組）",
       "dates": "2027年3月6日（土）",
       "place": "米子コンベンションセンター BiG SHiP 多目的ホール（鳥取）",
