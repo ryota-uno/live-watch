@@ -1,0 +1,33 @@
+# 見張り役：毎日 朝9時（日本時間）に、定期調査が止まっていないか確かめる
+# 最後の調査から4日を超えていたら「止まっているかも」メールを送る
+# 手動で動かしたとき（Run workflow）は、止まっていなくてもテストメールを送る
+name: 見張り役
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 毎日 0:00 UTC ＝ 日本時間 9:00
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 最後の調査からの日数を確かめる
+        id: check
+        run: python3 .github/scripts/check_stale.py ${{ github.event_name == 'workflow_dispatch' && 'test' || '' }}
+
+      - name: メールを送る
+        if: steps.check.outputs.send == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: ${{ steps.check.outputs.subject }}
+          to: ${{ secrets.NOTIFY_EMAIL }}
+          from: 来日ライブ見張り番 <${{ secrets.GMAIL_USER }}>
+          body: file://mail.txt

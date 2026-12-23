@@ -2,13 +2,21 @@
 # - data/status.json のいちばん新しい調査（runs[0]）を見る
 # - その調査で見つかった公演（runs[0].new に入っている id）を data/shows.json から引く
 # - 新着が無くても「今回はなし」を作る（＝仕組みが動いている印）
+# - push で動いたとき、ひとつ前のコミットと runs[0] が同じなら送らない（同じ調査のメールを2回送らない）
 # 使い方：python build_mail.py [test]
 import json
 import os
+import subprocess
 import sys
 
 PAGE = "https://ryota-uno.github.io/live-watch/"
 test = len(sys.argv) > 1 and sys.argv[1] == "test"
+
+
+def out(key, value):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+        f.write(f"{key}={value}\n")
+
 
 with open("data/status.json", encoding="utf-8") as f:
     status = json.load(f)
@@ -17,8 +25,21 @@ with open("data/shows.json", encoding="utf-8") as f:
 
 runs = status.get("runs", [])
 run = runs[0] if runs else None
-lines = []
 
+# 同じ調査のメールを2回送らない：ひとつ前のコミットの runs[0] と比べる
+if not test:
+    try:
+        prev = json.loads(subprocess.run(["git", "show", "HEAD~1:data/status.json"],
+                                         capture_output=True, text=True, encoding="utf-8", check=True).stdout)
+        prev_run = (prev.get("runs") or [None])[0]
+    except Exception:
+        prev_run = None  # ひとつ前が読めないときは、送る側に倒す
+    if prev_run is not None and prev_run == run:
+        out("skip", "true")
+        print("新しい調査の記録が無いので送らない")
+        sys.exit(0)
+
+lines = []
 if test:
     subject = "【テスト】来日ライブ見張り番"
     lines += ["これはテストメールです。", "このメールが届いていれば、通知の仕組みは動いています。", ""]
@@ -58,6 +79,6 @@ lines += ["", f"一覧ページ：{PAGE}"]
 
 with open("mail.txt", "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
-with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-    f.write(f"subject={subject}\n")
+out("skip", "false")
+out("subject", subject)
 print(subject)

@@ -1,4 +1,4 @@
-# 調査の記録（data/status.json）が更新されたら、通知メールを送る
+# 調査の記録（data/status.json）に新しい調査が足されたら、通知メールを送る
 # 手動で動かしたとき（Run workflow）はテストメールを送る
 name: 通知メール
 
@@ -13,12 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # ひとつ前のコミットと比べるため
 
       - name: 件名と本文を作る
         id: build
         run: python3 .github/scripts/build_mail.py ${{ github.event_name == 'workflow_dispatch' && 'test' || '' }}
 
       - name: メールを送る
+        if: steps.build.outputs.skip != 'true'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
