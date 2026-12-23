@@ -23,11 +23,20 @@ runs = status.get("runs", [])
 limit = status.get("stale_days", 4)
 now = datetime.now(JST)
 
+last = None
 if runs:
-    last = datetime.strptime(runs[0]["at"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+    try:
+        # 先頭の「YYYY-MM-DD HH:MM」だけ読む（後ろに曜日などが付いていても読めるように）
+        last = datetime.strptime(str(runs[0].get("at", ""))[:16], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+    except ValueError:
+        last = None
+if runs and last:
     days = (now - last).days
     stale = days > limit
     what = f"最後の調査：{runs[0]['at']}（{days}日前・対象：{runs[0].get('scope')}）"
+elif runs:
+    stale = True  # 時刻が読めないときは、知らせる側に倒す
+    what = f"最後の調査の時刻が読めません：{runs[0].get('at')!r}（status.json の at の形を確かめてください）"
 else:
     stale = True
     what = "調査の記録が1件もありません。"

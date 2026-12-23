@@ -250,12 +250,12 @@ const drawStatus = st => {
   let state;
   if (!last) state = `<div class="stat"><div class="k">いまの状態</div><div class="v">まだ調査前</div><p class="note">1回目の調査が終わると、ここに結果が出ます</p></div>`;
   else {
-    const days = Math.floor((Date.now() - new Date(String(last.at).replace(" ","T")+":00+09:00").getTime())/864e5);
+    const days = Math.floor((Date.now() - new Date(String(last.at).slice(0,16).replace(" ","T")+":00+09:00").getTime())/864e5);
     const stale = days > limit;
     state = `<div class="stat ${stale?"bad":"good"}"><div class="k">いまの状態</div><div class="v">${stale?"止まっているかも":"動いています"}</div><p class="note">最後の調査から${days}日。${limit}日を超えたら赤くなります</p></div>`;
   }
   $("health").innerHTML = state + `
-   <div class="stat"><div class="k">最後に調べた日時</div><div class="v">${last?esc(md(last.at)+String(last.at).slice(10)):"―"}</div><p class="note">${last?"対象："+esc(last.scope):"まだありません"}</p></div>
+   <div class="stat"><div class="k">最後に調べた日時</div><div class="v">${last?esc(md(last.at)+String(last.at).slice(10,16)):"―"}</div><p class="note">${last?"対象："+esc(last.scope):"まだありません"}</p></div>
    <div class="stat"><div class="k">調べる予定</div><div class="v">${esc(st.schedule_short||"―")}</div><p class="note">${esc(st.schedule||"")}</p></div>
    <div class="stat"><div class="k">見張っているアーティスト</div><div class="v">${ARTISTS.length}組</div></div>`;
   const srcs = last?.sources || [];
