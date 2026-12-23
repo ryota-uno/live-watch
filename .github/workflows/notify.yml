@@ -1,0 +1,32 @@
+# 調査の記録（data/status.json）が更新されたら、通知メールを送る
+# 手動で動かしたとき（Run workflow）はテストメールを送る
+name: 通知メール
+
+on:
+  push:
+    branches: [main]
+    paths: [data/status.json]
+  workflow_dispatch:
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 件名と本文を作る
+        id: build
+        run: python3 .github/scripts/build_mail.py ${{ github.event_name == 'workflow_dispatch' && 'test' || '' }}
+
+      - name: メールを送る
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USER }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: ${{ steps.build.outputs.subject }}
+          to: ${{ secrets.NOTIFY_EMAIL }}
+          from: 来日ライブ見張り番 <${{ secrets.GMAIL_USER }}>
+          body: file://mail.txt

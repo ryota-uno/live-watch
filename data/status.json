@@ -1,5 +1,5 @@
 {
-  "_説明": "定期調査の記録（正本）。runs は新しい順。at は日本時間の YYYY-MM-DD HH:MM。sources の result は ok（調べた）/ ng（調べられなかった）/ na（見ていない）。",
+  "_説明": "定期調査の記録（正本）。runs は新しい順。at は日本時間の YYYY-MM-DD HH:MM。scope は DJ／全員。found は新着の件数、new はその調査で shows.json に足した公演の id の一覧。sources の result は ok（調べた）/ ng（調べられなかった）/ na（見ていない）。",
   "schedule_short": "週3回",
   "schedule": "DJは週2回、ほかは週1回（曜日と時刻は検討中）",
   "stale_days": 4,
