@@ -1,4 +1,31 @@
 {
   "_説明": "見つけた来日・ライブ情報（正本）。新しい順。id は重ならない文字列（例 2026-12-23-skrillex-tokyo）。日付・会場・チケットは出どころに書いてあることだけを書き、source_url を必ず入れる。",
-  "shows": []
+  "shows": [
+    {
+      "id": "2026-12-23-maroon-5-tokyo",
+      "artist": "Maroon 5",
+      "kind": "来日決定",
+      "title": "Maroon 5 Asia 2027",
+      "dates": "2027年1月30日（土）・1月31日（日）・2月2日（火）",
+      "place": "東京ドーム（東京）",
+      "sale": "",
+      "found": "2026-12-23",
+      "source_name": "Hollywood Reporter Japan",
+      "source_url": "https://hollywoodreporter.jp/music/220241/",
+      "verified": true
+    },
+    {
+      "id": "2026-12-23-maximum-the-hormone-tottori",
+      "artist": "マキシマム ザ ホルモン",
+      "kind": "追加公演",
+      "title": "MAN WITH A MISSION LIVE TOUR \"The Circus\"（ゲスト出演・SiMと2組）",
+      "dates": "2027年3月6日（土）",
+      "place": "米子コンベンションセンター BiG SHiP 多目的ホール（鳥取）",
+      "sale": "",
+      "found": "2026-12-23",
+      "source_name": "ベストカレンダー",
+      "source_url": "https://bestcalendar.jp/press/166273",
+      "verified": true
+    }
+  ]
 }

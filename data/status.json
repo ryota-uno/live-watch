@@ -3,5 +3,77 @@
   "schedule_short": "週3回",
   "schedule": "DJは週2回、ほかは週1回（曜日と時刻は検討中）",
   "stale_days": 4,
-  "runs": []
+  "runs": [
+    {
+      "at": "2026-12-23 12:55",
+      "scope": "全員",
+      "found": 2,
+      "new": [
+        "2026-12-23-maroon-5-tokyo",
+        "2026-12-23-maximum-the-hormone-tottori"
+      ],
+      "sources": [
+        {
+          "name": "RA（Resident Advisor）",
+          "result": "ng",
+          "memo": "403で開けなかった（検索結果経由のみ）"
+        },
+        {
+          "name": "ZAIKO",
+          "result": "ng",
+          "memo": "403で開けなかった"
+        },
+        {
+          "name": "iFlyer",
+          "result": "ng",
+          "memo": "トップは開けたがイベント内容が読めなかった"
+        },
+        {
+          "name": "Bandsintown",
+          "result": "ng",
+          "memo": "403で開けなかった（検索結果経由のみ）"
+        },
+        {
+          "name": "Songkick",
+          "result": "ng",
+          "memo": "開いたが東京の公演一覧ではなく別ページが返り、読めなかった"
+        },
+        {
+          "name": "クリエイティブマン",
+          "result": "ok",
+          "memo": "日付・会場の載った対象アーティストなし"
+        },
+        {
+          "name": "スマッシュ",
+          "result": "ok",
+          "memo": "対象アーティストなし"
+        },
+        {
+          "name": "ぴあ",
+          "result": "ok",
+          "memo": "トップのみ確認。ほかに対象なし"
+        },
+        {
+          "name": "ローチケ",
+          "result": "ng",
+          "memo": "503で開けなかった"
+        },
+        {
+          "name": "イープラス",
+          "result": "ok",
+          "memo": "トップのみ確認。対象なし"
+        },
+        {
+          "name": "ネット検索",
+          "result": "ok",
+          "memo": "73組を1組ずつ検索（Zatox・Wiwek・ISOxo・Quintino・Ummet Ozcan は該当ページが出ず）"
+        },
+        {
+          "name": "X・Instagram",
+          "result": "na",
+          "memo": "読めないため見ていない"
+        }
+      ]
+    }
+  ]
 }
