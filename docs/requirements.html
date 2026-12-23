@@ -17,6 +17,7 @@
   .three .card { margin: 0; }
   .three b { display: block; color: #1f8a93; margin-bottom: 4px; }
   /* 表 */
+  .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .95em; }
   th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
   th { background: #46bdc6; color: #fff; font-weight: 600; }
@@ -43,72 +44,78 @@
 <body>
 <main>
   <h1>🎤 Live ─ 来日・ライブ情報の見張り番</h1>
-  <div class="date">要件定義書 ／ 作成日 2026-12-23</div>
+  <div class="date">要件定義書 ／ 作成日 2026-12-23 ／ 更新 2026-12-23（できあがった形に合わせた）</div>
 
   <h2>📌 まずはここだけ</h2>
   <div class="three">
     <div class="card"><b>🎯 何のために作る？</b>好きなアーティストの来日・ライブ情報を見逃さないため。イープラスで売られない公演も拾う。</div>
-    <div class="card"><b>👤 誰が使う？</b>りょうくん（伝える・見る）と、りぼん（AI。管理・調査・通知を全部やる）。</div>
-    <div class="card"><b>✅ 何ができる？</b>自動で定期的にネットを調べて、新着があればメールとスマホのページで知らせる。</div>
+    <div class="card"><b>👤 誰が使う？</b>りょうくん（伝える・見る）と、りぼん（AI。管理と手入れ）。調査はクラウドのりぼんが自動でやる。</div>
+    <div class="card"><b>✅ 何ができる？</b>週2回自動で調べて、新着があればメールとスマホのページで知らせる。止まったら見張り役が知らせる。</div>
   </div>
 
   <h2>🗺️ 全体の流れ</h2>
   <div class="flow">
-    <div class="box"><span class="ic">🗣️</span>りょうくんが<br>アーティストを伝える</div>
+    <div class="box"><span class="ic">⏰</span>クラウドのりぼんが<br>決まった日に調べる</div>
     <div class="arrow">→</div>
-    <div class="box"><span class="ic">📋</span>りぼんが<br>一覧に登録</div>
+    <div class="box"><span class="ic">📦</span>GitHub に<br>結果を保存</div>
     <div class="arrow">→</div>
-    <div class="box"><span class="ic">⏰</span>決まった日に<br>自動で調査</div>
+    <div class="box"><span class="ic">📧</span>メールが届く</div>
     <div class="arrow">→</div>
-    <div class="box"><span class="ic">📧</span>メールと<br>ページで通知</div>
+    <div class="box"><span class="ic">📱</span>ページも<br>自動で最新に</div>
   </div>
+  <p class="card">👀 <b>見張り役</b>が毎日9時に確かめて、最後の調査から4日を超えていたら「止まっているかも」メールを送る。</p>
 
   <h2>🧩 機能の一覧</h2>
-  <table>
+  <div class="scroll"><table>
     <tr><th>機能</th><th>目的</th><th>誰が使う</th><th>何ができる</th></tr>
-    <tr><td>📋 アーティスト一覧</td><td>見張る相手を1か所で管理</td><td>りぼん</td><td>追加・削除・ジャンル分け</td></tr>
-    <tr><td>⏰ 定期調査</td><td>来日情報を自動で探す</td><td>りぼん（自動）</td><td>DJ系は週2回、ほかは週1回</td></tr>
-    <tr><td>📧 通知メール</td><td>新着を確実に届ける</td><td>りょうくん</td><td>新着が無くても「今回はなし」を送る</td></tr>
-    <tr><td>📱 一覧ページ</td><td>スマホで見る</td><td>りょうくん</td><td>50音・ABC順／ジャンル別／新着／最終チェック日時</td></tr>
-    <tr><td>🔗 外部サービス登録</td><td>取りこぼしを減らす</td><td>りぼん（Chrome経由）</td><td>Bandsintown・Songkick・RA にフォロー登録</td></tr>
-  </table>
-
-  <h2>🔍 調べる場所</h2>
-  <table>
-    <tr><th>種類</th><th>例</th><th>強いジャンル</th></tr>
-    <tr><td>🌐 ネット検索</td><td>「名前＋来日」「＋Japan tour」「＋ツアー」</td><td>全部</td></tr>
-    <tr><td>🎧 DJ・クラブ情報</td><td>RA（DJイベントの世界的な情報サイト）、ZAIKO・iFlyer（日本のクラブイベントの告知・チケットサイト）</td><td>DJ系</td></tr>
-    <tr><td>📅 ライブ情報まとめ</td><td>Bandsintown、Songkick</td><td>DJ系・海外バンド</td></tr>
-    <tr><td>🏢 招へい会社・フェス</td><td>クリエイティブマン、スマッシュ、サマソニ、フジロック ほか</td><td>DJ系・海外バンド</td></tr>
-    <tr><td>🎫 チケット販売</td><td>ぴあ、ローチケ、イープラス</td><td>日本のバンド・海外バンド</td></tr>
-  </table>
+    <tr><td>🎵 アーティスト一覧</td><td>見張る相手を1か所で管理</td><td>りぼん</td><td>追加・ジャンル分け・カタカナ表記（73組）</td></tr>
+    <tr><td>⏰ 定期調査</td><td>来日情報を自動で探す</td><td>クラウドのりぼん</td><td>月曜7時は全員、木曜7時はDJだけ</td></tr>
+    <tr><td>📧 通知メール</td><td>新着を確実に届ける</td><td>りょうくん</td><td>新着なしでも「今回はなし」を送る。同じ調査は2回送らない</td></tr>
+    <tr><td>👀 見張り役</td><td>止まったことに気づく</td><td>自動</td><td>4日止まったらメール</td></tr>
+    <tr><td>📱 ページ</td><td>スマホで見る</td><td>りょうくん</td><td>新着／名前順（検索つき）／ジャンル別／動作状況。ライト・ダーク切り替え</td></tr>
+  </table></div>
 
   <h2>🔁 1回の調査の流れ</h2>
   <ol class="steps">
-    <li>📋 アーティスト一覧を読む（その日がDJ系だけの日か、全員の日かを確認）</li>
-    <li>🔍 アーティストごとに、上の「調べる場所」を確認する</li>
-    <li>🆕 前回までの記録と比べて「新しく出た情報」だけを選ぶ</li>
-    <li>📝 出どころのURLと一緒に記録する（推測で日付や会場を埋めない）</li>
-    <li>📧 メールを送る（新着なしでも「今回はなし」を送る）</li>
-    <li>📱 一覧ページの「最終チェック日時」と新着を更新する</li>
+    <li>📋 アーティスト一覧を読む（木曜はDJだけ、月曜は全員）</li>
+    <li>🌐 毎回必ず開くページを見る（PR TIMES「来日」一覧・EDM MAXX・主催会社の新着・クラブの予定表）</li>
+    <li>🎪 日本のフェスの日ごとの出演者を見る（共演＝B2B の名前も探す）</li>
+    <li>🔍 1組ずつ検索する（4〜5回＋カタカナ表記で1回）</li>
+    <li>✅ 日本の公演らしきものは、出どころのページを開いて確かめる（開けなければ「⚠️ 未確認」で記録）</li>
+    <li>📝 新着と調査の記録を保存する（前の記録は消さない）</li>
   </ol>
+
+  <h2>🔍 調べる場所</h2>
+  <div class="scroll"><table>
+    <tr><th>種類</th><th>例</th></tr>
+    <tr><td>📰 毎回開くページ</td><td>PR TIMES（プレスリリース）、EDM MAXX（DJ の来日ニュース）、クリエイティブマン・スマッシュ・UDO・Live Nation、ZEROTOKYO・WOMB・CIRCUS・O-EAST</td></tr>
+    <tr><td>🎪 フェス</td><td>COUNTDOWN JAPAN、GMO SONIC、ULTRA JAPAN、SUMMER SONIC、FUJI ROCK など</td></tr>
+    <tr><td>🔍 検索</td><td>「名前 来日」「名前 来日 今年」「名前 来日 来年」「名前 Japan tour」、DJ は「名前 DJ 来日」、カタカナ表記で「スティーヴ・アオキ 来日」など</td></tr>
+  </table></div>
 
   <h2>🎵 ジャンルの分け方</h2>
   <div class="card">
-    <span class="tag">🎧 DJ系</span><span class="tag">🎸 海外のバンド系</span><span class="tag">🇯🇵 日本のバンド系</span>
-    <p>今の登録：Headhunterz／Skrillex／Steve Aoki（3組とも DJ系）。足りない人は、りょうくんがページを見て伝える。</p>
+    <span class="tag">🎧 DJ 59組</span><span class="tag">🎸 海外のバンド 12組</span><span class="tag">🇯🇵 日本のバンド 2組</span>
+    <p>足りない人は、りょうくんがページを見て伝える。りぼんが表記と実在を確かめてから足す。</p>
   </div>
 
-  <h2>⚠️ 先に知っておくこと</h2>
+  <h2>⚠️ 分かっている限界</h2>
   <div class="card warn">
-    ・X（旧Twitter）や Instagram は、りぼんが中を読めないことが多い。第一報がそこだけのときは、ほかのサイトに載るまで数日遅れることがある<br>
-    ・自動で調べるたびに、りょうくんの使用量を少し使う<br>
-    ・メールの送り方は、自動実行（決まった時間にクラウド上でりぼんが動く仕組み）で使える方法を調べてから決める
+    ・RA・Bandsintown・Songkick は自動での取得を断っているので開かない（検索結果の文を手がかりにするだけ）<br>
+    ・ZAIKO・ローチケは開けないことが多い<br>
+    ・X（旧Twitter）や Instagram だけに出た第一報は、ほかに載るまで数日遅れることがある<br>
+    ・自動で調べるたびに、りょうくんの使用量を使う
+  </div>
+
+  <h2>🔜 これから決めること</h2>
+  <div class="card">
+    ・何回か様子を見て、まだ見逃すなら「GitHub Actions（GitHub が自動で動かす仕組み）のプログラムが毎日候補を集め、クラウドのりぼんは確認だけする」形にするか<br>
+    ・Bandsintown・Songkick へのフォロー登録をいつやるか
   </div>
 
   <h2>🔒 守ること</h2>
   <div class="card">
-    ・通知先のメールアドレスは .env（人に見せない設定を置くファイル）に置き、GitHub に上げない<br>
+    ・メールのアドレスと Gmail のアプリパスワードは、GitHub の Secrets（秘密の保管場所）にだけ入れる<br>
     ・日付・会場・チケット情報は、必ず出どころのURLと一緒に残す<br>
     ・調べられなかったサイトは「情報なし」と混ぜず、「調べられなかった」と分けて出す<br>
     ・調査が失敗したとき、前回までの記録を空で上書きしない
