@@ -57,6 +57,7 @@ h2{font:700 22px/1.3 "Noto Sans JP",sans-serif;margin:0 0 14px}
 .ticket .stub span{font-size:13px;color:var(--tkSub)}
 .ticket .src{display:block;margin-top:14px;font-size:14px;color:var(--tkSrc)}
 .ticket .src a{color:inherit}
+.unv{display:inline-block;margin-left:6px;background:var(--ng);color:#fff;font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px}
 
 /* 新着の2件目以降 */
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:26px}
@@ -195,6 +196,8 @@ const show = () => { const v = VIEWS.includes(location.hash.slice(1))?location.h
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.t===v)); };
 addEventListener("hashchange",show); show();
 
+// 出どころのページを開いて確かめられていない公演には印を付ける
+const unv = s => s.verified === false ? `<span class="unv" title="検索結果の文だけで記録。出どころのページは開けていない">⚠️ 未確認</span>` : "";
 const src = s => { const u = safeUrl(s.source_url); return u ? `<a href="${u}" rel="noopener">${esc(s.source_name||"出どころ")}</a>` : esc(s.source_name||"出どころ不明"); };
 
 // ── 新着
@@ -202,7 +205,7 @@ const drawShows = shows => {
   const [h,...rest] = shows;
   $("hero").innerHTML = h ? `
    <article class="ticket"><div class="main">
-    <span class="kind">${esc(h.kind)}</span>
+    <span class="kind">${esc(h.kind)}</span>${unv(h)}
     <div class="who">${esc(h.artist)}</div>
     <p class="what">${esc(h.title)}</p>
     <dl><dt>日程</dt><dd>${esc(h.dates||"未発表")}</dd><dt>会場</dt><dd>${esc(h.place||"未発表")}</dd><dt>チケット</dt><dd>${esc(h.sale||"未発表")}</dd></dl>
@@ -210,7 +213,7 @@ const drawShows = shows => {
    </div><div class="stub"><span>見つけた日</span><b>${esc(md(h.found))}</b><span>いちばん新しい</span></div></article>`
    : `<div class="empty"><b>まだ新着はありません</b>来日・ライブ情報が見つかったら、ここにチケットの形で出ます。</div>`;
   $("more").innerHTML = rest.map(s=>`
-   <article class="item"><div class="top"><span class="who">${esc(s.artist)}</span><span class="kind">${esc(s.kind)}</span></div>
+   <article class="item"><div class="top"><span class="who">${esc(s.artist)}</span><span class="kind">${esc(s.kind)}</span>${unv(s)}</div>
     <p>${esc(s.title)}</p><p class="meta">${esc(s.dates||"日程未発表")} ／ ${esc(s.place||"会場未発表")}<br>チケット：${esc(s.sale||"未発表")}<br>見つけた日：${esc(s.found)} ／ 出どころ：${src(s)}</p></article>`).join("");
 };
 

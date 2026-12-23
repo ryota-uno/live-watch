@@ -36,7 +36,7 @@ else:
         subject = f"🎤 来日情報 {len(found)}件"
         for s in found:
             lines += [
-                f"■ {s.get('artist')}（{s.get('kind')}）",
+                f"■ {s.get('artist')}（{s.get('kind')}）" + ("　⚠️ 未確認（検索結果の文だけ。出どころのページは開けていない）" if s.get("verified") is False else ""),
                 f"  {s.get('title')}",
                 f"  日程：{s.get('dates') or '未発表'}",
                 f"  会場：{s.get('place') or '未発表'}",
