@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live ─ 来日・ライブ情報の見張り番 要件定義書</title>
+<style>
+  /* 全体の見た目 */
+  body { font-family: -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif; margin: 0; background: #f6f7f9; color: #222; line-height: 1.8; font-size: 16px; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.5em; margin: 0 0 4px; }
+  h2 { font-size: 1.2em; margin: 36px 0 12px; padding-left: 10px; border-left: 5px solid #46bdc6; }
+  .date { color: #777; font-size: .9em; }
+  .card { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  /* 冒頭の3点 */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three .card { margin: 0; }
+  .three b { display: block; color: #1f8a93; margin-bottom: 4px; }
+  /* 表 */
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .95em; }
+  th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+  th { background: #46bdc6; color: #fff; font-weight: 600; }
+  /* 全体の流れ図 */
+  .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+  .box { flex: 1 1 140px; background: #fff; border: 2px solid #46bdc6; border-radius: 10px; padding: 12px; text-align: center; font-size: .95em; }
+  .box .ic { font-size: 1.6em; display: block; }
+  .arrow { align-self: center; color: #46bdc6; font-size: 1.4em; font-weight: bold; }
+  /* ステップ図 */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { position: relative; background: #fff; border-radius: 10px; padding: 12px 14px 12px 56px; margin: 10px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: #46bdc6; color: #fff; text-align: center; line-height: 30px; font-weight: bold; }
+  .warn { background: #fff4e5; border-left: 5px solid #f59e0b; }
+  .tag { display: inline-block; padding: 0 8px; border-radius: 10px; font-size: .85em; background: #e6f6f7; color: #1f8a93; margin: 2px; }
+  /* スマホ */
+  @media (max-width: 640px) {
+    .three { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); width: 100%; text-align: center; }
+    table { font-size: .85em; }
+    th, td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎤 Live ─ 来日・ライブ情報の見張り番</h1>
+  <div class="date">要件定義書 ／ 作成日 2026-12-23</div>
+
+  <h2>📌 まずはここだけ</h2>
+  <div class="three">
+    <div class="card"><b>🎯 何のために作る？</b>好きなアーティストの来日・ライブ情報を見逃さないため。イープラスで売られない公演も拾う。</div>
+    <div class="card"><b>👤 誰が使う？</b>りょうくん（伝える・見る）と、りぼん（AI。管理・調査・通知を全部やる）。</div>
+    <div class="card"><b>✅ 何ができる？</b>自動で定期的にネットを調べて、新着があればメールとスマホのページで知らせる。</div>
+  </div>
+
+  <h2>🗺️ 全体の流れ</h2>
+  <div class="flow">
+    <div class="box"><span class="ic">🗣️</span>りょうくんが<br>アーティストを伝える</div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="ic">📋</span>りぼんが<br>一覧に登録</div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="ic">⏰</span>決まった日に<br>自動で調査</div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="ic">📧</span>メールと<br>ページで通知</div>
+  </div>
+
+  <h2>🧩 機能の一覧</h2>
+  <table>
+    <tr><th>機能</th><th>目的</th><th>誰が使う</th><th>何ができる</th></tr>
+    <tr><td>📋 アーティスト一覧</td><td>見張る相手を1か所で管理</td><td>りぼん</td><td>追加・削除・ジャンル分け</td></tr>
+    <tr><td>⏰ 定期調査</td><td>来日情報を自動で探す</td><td>りぼん（自動）</td><td>DJ系は週2回、ほかは週1回</td></tr>
+    <tr><td>📧 通知メール</td><td>新着を確実に届ける</td><td>りょうくん</td><td>新着が無くても「今回はなし」を送る</td></tr>
+    <tr><td>📱 一覧ページ</td><td>スマホで見る</td><td>りょうくん</td><td>50音・ABC順／ジャンル別／新着／最終チェック日時</td></tr>
+    <tr><td>🔗 外部サービス登録</td><td>取りこぼしを減らす</td><td>りぼん（Chrome経由）</td><td>Bandsintown・Songkick・RA にフォロー登録</td></tr>
+  </table>
+
+  <h2>🔍 調べる場所</h2>
+  <table>
+    <tr><th>種類</th><th>例</th><th>強いジャンル</th></tr>
+    <tr><td>🌐 ネット検索</td><td>「名前＋来日」「＋Japan tour」「＋ツアー」</td><td>全部</td></tr>
+    <tr><td>🎧 DJ・クラブ情報</td><td>RA（DJイベントの世界的な情報サイト）、ZAIKO・iFlyer（日本のクラブイベントの告知・チケットサイト）</td><td>DJ系</td></tr>
+    <tr><td>📅 ライブ情報まとめ</td><td>Bandsintown、Songkick</td><td>DJ系・海外バンド</td></tr>
+    <tr><td>🏢 招へい会社・フェス</td><td>クリエイティブマン、スマッシュ、サマソニ、フジロック ほか</td><td>DJ系・海外バンド</td></tr>
+    <tr><td>🎫 チケット販売</td><td>ぴあ、ローチケ、イープラス</td><td>日本のバンド・海外バンド</td></tr>
+  </table>
+
+  <h2>🔁 1回の調査の流れ</h2>
+  <ol class="steps">
+    <li>📋 アーティスト一覧を読む（その日がDJ系だけの日か、全員の日かを確認）</li>
+    <li>🔍 アーティストごとに、上の「調べる場所」を確認する</li>
+    <li>🆕 前回までの記録と比べて「新しく出た情報」だけを選ぶ</li>
+    <li>📝 出どころのURLと一緒に記録する（推測で日付や会場を埋めない）</li>
+    <li>📧 メールを送る（新着なしでも「今回はなし」を送る）</li>
+    <li>📱 一覧ページの「最終チェック日時」と新着を更新する</li>
+  </ol>
+
+  <h2>🎵 ジャンルの分け方</h2>
+  <div class="card">
+    <span class="tag">🎧 DJ系</span><span class="tag">🎸 海外のバンド系</span><span class="tag">🇯🇵 日本のバンド系</span>
+    <p>今の登録：Headhunterz／Skrillex／Steve Aoki（3組とも DJ系）。足りない人は、りょうくんがページを見て伝える。</p>
+  </div>
+
+  <h2>⚠️ 先に知っておくこと</h2>
+  <div class="card warn">
+    ・X（旧Twitter）や Instagram は、りぼんが中を読めないことが多い。第一報がそこだけのときは、ほかのサイトに載るまで数日遅れることがある<br>
+    ・自動で調べるたびに、りょうくんの使用量を少し使う<br>
+    ・メールの送り方は、自動実行（決まった時間にクラウド上でりぼんが動く仕組み）で使える方法を調べてから決める
+  </div>
+
+  <h2>🔒 守ること</h2>
+  <div class="card">
+    ・通知先のメールアドレスは .env（人に見せない設定を置くファイル）に置き、GitHub に上げない<br>
+    ・日付・会場・チケット情報は、必ず出どころのURLと一緒に残す<br>
+    ・調べられなかったサイトは「情報なし」と混ぜず、「調べられなかった」と分けて出す<br>
+    ・調査が失敗したとき、前回までの記録を空で上書きしない
+  </div>
+</main>
+</body>
+</html>
