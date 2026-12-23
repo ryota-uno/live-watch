@@ -227,7 +227,7 @@ const chips = [["all","すべて"],...Object.entries(GENRE)];
 const drawChips = () => $("gf").innerHTML = chips.map(([k,v])=>`<button type="button" data-g="${k}" class="${k===gsel?"on":""}">${v}</button>`).join("");
 const drawNames = () => {
   const q = $("q").value.trim().toLowerCase();
-  const list = ARTISTS.filter(a=>(gsel==="all"||a.genre===gsel)&&(!q||a.name.toLowerCase().includes(q)||a.sort.toLowerCase().includes(q))).sort(byName);
+  const list = ARTISTS.filter(a=>(gsel==="all"||a.genre===gsel)&&(!q||a.name.toLowerCase().includes(q)||a.sort.toLowerCase().includes(q)||(a.aliases||[]).some(x=>x.toLowerCase().includes(q)))).sort(byName);
   const groups = {}; list.forEach(a=>(groups[head(a)]??=[]).push(a));
   const keys = Object.keys(groups);
   $("idx").innerHTML = keys.map(k=>`<a href="#names" data-j="${esc(k)}">${esc(k)}</a>`).join("");
