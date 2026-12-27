@@ -5,6 +5,111 @@
   "stale_days": 4,
   "runs": [
     {
+      "at": "2026-12-28 07:12",
+      "scope": "全員",
+      "found": 1,
+      "new": [
+        "2026-12-28-maximum-the-hormone-osaka-radiocrazy"
+      ],
+      "sources": [
+        {
+          "name": "RA（Resident Advisor）",
+          "result": "na",
+          "memo": "開かない（robots.txt拒否）。検索結果の文だけ参照"
+        },
+        {
+          "name": "Bandsintown",
+          "result": "na",
+          "memo": "開かない。検索結果の文だけ参照"
+        },
+        {
+          "name": "Songkick",
+          "result": "na",
+          "memo": "開かない。検索結果の文だけ参照"
+        },
+        {
+          "name": "ZAIKO・iFlyer・ローチケ",
+          "result": "ng",
+          "memo": "ローチケ（l-tike.com）がHTTP 503で開けなかった"
+        },
+        {
+          "name": "PR TIMES",
+          "result": "ok",
+          "memo": "「来日」一覧の1ページ目。対象なし"
+        },
+        {
+          "name": "EDM MAXX",
+          "result": "ok",
+          "memo": "feed と ?s=来日 の先頭10万文字まで。対象なし"
+        },
+        {
+          "name": "クリエイティブマン",
+          "result": "ok",
+          "memo": "対象なし（SUMMER SONIC 2027は出演者未発表、第1弾は1月下旬予定）"
+        },
+        {
+          "name": "スマッシュ",
+          "result": "ng",
+          "memo": "smash-jpn.jp がネットワーク許可外で名前解決できず"
+        },
+        {
+          "name": "UDO",
+          "result": "ok",
+          "memo": "1ページ目のみ。対象なし"
+        },
+        {
+          "name": "Live Nation",
+          "result": "ok",
+          "memo": "掲載は2026年上半期までで古い。対象なし"
+        },
+        {
+          "name": "ZEROTOKYO",
+          "result": "ok",
+          "memo": "12/28〜12/31のみ表示（ジャンルのみで出演者名なし）。対象なし"
+        },
+        {
+          "name": "WOMB",
+          "result": "ng",
+          "memo": "Loading表示のみで中身が読めなかった"
+        },
+        {
+          "name": "CIRCUS Tokyo",
+          "result": "ok",
+          "memo": "2027年2月まで。出演者名なしのため題名のみ。対象なし"
+        },
+        {
+          "name": "Spotify O-EAST",
+          "result": "ok",
+          "memo": "12月分のみ確認。対象なし"
+        },
+        {
+          "name": "イープラス",
+          "result": "ok",
+          "memo": "公演ページ（FEAR AND LOATHING 神戸）を確認。ほかの検索ページは開いていない"
+        },
+        {
+          "name": "ぴあ",
+          "result": "ok",
+          "memo": "RADIO CRAZY 2026の出演者ページを開いてホルモン12/28を確認"
+        },
+        {
+          "name": "フェス",
+          "result": "ok",
+          "memo": "RADIO CRAZY 2026(12/28ホルモン=新着)、ULTRA JAPAN 2027(9/18-19)・EDC Japan・GMO SONIC 2027(4/3-4)・World DJ Festival Japan・SUMMER SONIC・FUJI ROCK 2027は出演者未発表。Snow Machine 2027に対象なし。COUNTDOWN JAPAN 26/27は日ごとの全出演者一覧までは確認できず"
+        },
+        {
+          "name": "ネット検索",
+          "result": "ok",
+          "memo": "73組を1組ずつ別々に5〜6回ずつ検索（DJは5回＋カタカナ、バンドは4回＋カタカナ）。GTAはGood Times Aheadも。同名別件が多いREAPER・Wiwek・Zatox・Will Sparks・Feed Meは確認が薄い。ローチケ503"
+        },
+        {
+          "name": "X・Instagram",
+          "result": "na",
+          "memo": "読めないため見ていない"
+        }
+      ]
+    },
+    {
       "at": "2026-12-24 07:11",
       "scope": "DJ",
       "found": 0,
